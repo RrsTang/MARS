@@ -1,0 +1,52 @@
+# Environment Settings
+gpu_id: '0'                     # (str) 使用的GPU设备的ID。
+worker: 0                       # (int) 处理数据的工作进程数量。
+use_gpu: True                   # (bool) 是否使用GPU进行训练。
+seed: 2020                      # (int) 随机种子，用于保证实验的可重复性。
+state: INFO                     # (str) 日志记录的级别。
+reproducibility: True           # (bool) 是否保证实验结果的可重复性。
+data_path: 'dataset/'           # (str) 输入数据集的路径。
+checkpoint_dir: 'saved'         # (str) 保存模型检查点文件的路径。
+show_progress: True             # (bool) 是否在每个训练周期显示进度条。
+save_dataset: False             # (bool) 是否保存过滤后的数据集。
+dataset_save_path: ~            # (str) 保存数据集的路径。
+save_dataloaders: False         # (bool) 是否保存分割后的数据加载器。
+dataloaders_save_path: ~        # (str) 保存数据加载器的路径。
+log_wandb: False                # (bool) 是否使用Weights & Biases(W&B)进行实验记录。
+wandb_project: 'recbole'        # (str) 在W&B中进行的实验项目名称。
+shuffle: True                   # (bool) 是否在每个训练周期之前打乱训练数据。
+
+# Training Settings
+epochs: 300                     # (int) 训练的总周期数。
+train_batch_size: 2048          # (int) 训练时的批量大小。
+learner: adam                   # (str) 使用的优化器名称。
+learning_rate: 0.001            # (float) 学习率。
+train_neg_sample_args:          # (dict) 训练过程中的负采样配置。
+  distribution: uniform         # (str) 负采样的分布类型。
+  sample_num: 1                 # (int) 每个正样本对应的负样本数量。
+  alpha: 1.0                    # (float) 在进行流行度分布采样时的幂次。
+  dynamic: False                # (bool) 是否使用动态负采样。
+  candidate_num: 0              # (int) 在动态负采样时的候选负样本数量。
+eval_step: 1                    # (int) 每隔多少个训练周期进行验证集评估。
+stopping_step: 10               # (int) 验证集性能未提升时，提前停止训练的步数。
+clip_grad_norm: ~               # (dict) 梯度裁剪的参数配置。
+weight_decay: 0.0               # (float) 优化器的权重衰减值（L2正则化）。
+loss_decimal_place: 4           # (int) 损失值的小数位数。
+require_pow: False              # (bool) 是否在EmbLoss中进行幂运算。
+enable_amp: False               # (bool) 是否使用混合精度训练。
+enable_scaler: False            # (bool) 在混合精度训练中是否使用GradScaler。
+transform: ~                    # (str) 对批处理数据进行转换的操作。
+
+# Evaluation Settings
+eval_args:                      # (dict) 评估时的参数配置，包含4个键：group_by、order、split、mode。
+  split: {'RS':[0.8,0.1,0.1]}   # (dict) 数据集划分策略，可选['RS', 'LS']。
+  group_by: user                # (str) 数据分组策略，可选['user', 'none']。
+  order: RO                     # (str) 数据排序策略，可选['RO', 'TO']。
+  mode: full                    # (str) 评估模式，可选['full', 'unixxx', 'popxxx', 'labeled']。
+repeatable: False               # (bool) 是否在可重复的推荐场景下进行结果评估。
+metrics: ["Recall","MRR","NDCG","Hit","Precision"]  # (list or str) 使用的评估指标。
+topk: [10]                      # (list or int or None) 评估Top-k指标时的k值。
+valid_metric: MRR@10            # (str) 用于提前停止的评估指标。
+valid_metric_bigger: True       # (bool) 是否认为较大的评估指标值代表更好的结果。
+eval_batch_size: 4096           # (int) 评估时的批量大小。
+metric_decimal_place: 4         # (int) 评估指标得分的小数位数。

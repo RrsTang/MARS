@@ -1,0 +1,57 @@
+# Atomic File Format
+field_separator: "\t"           # (str) 原子文件中不同列之间的分隔符。
+seq_separator: " "              # (str) 序列特征内部的分隔符。
+
+# Basic Information
+USER_ID_FIELD: user_id          # (str) 用户ID特征的字段名称。
+ITEM_ID_FIELD: item_id          # (str) 物品ID特征的字段名称。
+RATING_FIELD: rating            # (str) 评分特征的字段名称。
+TIME_FIELD: timestamp           # (str) 时间戳特征的字段名称。
+seq_len: ~                      # (dict) 序列特征的字段名称：每个序列的最大长度。
+LABEL_FIELD: label              # (str) 为逐点数据加载器生成的标签的预期字段名称。
+threshold: ~                    # (dict) 根据阈值生成0/1标签。
+NEG_PREFIX: neg_                # (str) 用于成对数据加载器的负采样前缀。
+numerical_features: []          # (list) 需要嵌入的浮点型特征字段列表。
+
+# Selectively Loading
+load_col:                       # (dict) 原子文件的后缀：(list) 需要加载的字段名称。
+    inter: [user_id, item_id]   # (list) 在交互文件中需要加载的字段名称。
+    # the others               # 其他文件的加载配置。
+unload_col: ~                   # (dict) 原子文件的后缀：(list) 不需要加载的字段名称。
+unused_col: ~                   # (dict) 原子文件的后缀：(list) 已加载但不使用的字段名称。
+additional_feat_suffix: ~       # (list) 控制加载额外的原子文件。
+
+# Filtering
+rm_dup_inter: ~                 # (str) 是否移除重复的用户-物品交互。
+val_interval: ~                 # (dict) 根据值区间过滤交互：{值字段 (str): 区间 (str)}。
+filter_inter_by_user_or_item: True    # (bool) 是否根据用户或物品过滤交互。
+user_inter_num_interval: "[0,inf)"    # (str) 用于过滤交互的用户区间，例如 [A,B] / [A,B) / (A,B) / (A,B]。
+item_inter_num_interval: "[0,inf)"    # (str) 用于过滤交互的物品区间，例如 [A,B] / [A,B) / (A,B) / (A,B]。
+
+# Preprocessing
+alias_of_user_id: ~             # (list) 重新映射到与USER_ID_FIELD相同索引系统的字段名称。
+alias_of_item_id: ~             # (list) 重新映射到与ITEM_ID_FIELD相同索引系统的字段名称。
+alias_of_entity_id: ~           # (list) 重新映射到与ENTITY_ID_FIELD相同索引系统的字段名称。
+alias_of_relation_id: ~         # (list) 重新映射到与RELATION_ID_FIELD相同索引系统的字段名称。
+preload_weight: ~               # (dict) 预加载的权重：{ID (token): 预训练向量 (float-like)}。
+normalize_field: ~              # (list) 需要归一化的字段名称列表。
+normalize_all: ~                # (bool) 是否对所有浮点型字段进行归一化。
+discretization: ~               # (dict) 离散化设置。
+
+# Sequential Model Needed
+ITEM_LIST_LENGTH_FIELD: item_length   # (str) 表示物品序列长度的特征字段名称。
+LIST_SUFFIX: _list              # (str) 生成序列的字段名称后缀。
+MAX_ITEM_LIST_LENGTH: 50        # (int) 每个生成序列的最大长度。
+POSITION_FIELD: position_id     # (str) 生成的位置序列的字段名称。
+
+# Knowledge-based Model Needed
+HEAD_ENTITY_ID_FIELD: head_id   # (str) 头实体ID特征的字段名称。
+TAIL_ENTITY_ID_FIELD: tail_id   # (str) 尾实体ID特征的字段名称。
+RELATION_ID_FIELD: relation_id  # (str) 关系ID特征的字段名称。
+ENTITY_ID_FIELD: entity_id      # (str) 实体ID特征的字段名称。
+kg_reverse_r: False             # (bool) 是否为双向边反转三元组的关系。
+entity_kg_num_interval: "[0,inf)"       # (str) 用于过滤知识图谱的实体区间。
+relation_kg_num_interval: "[0,inf)"     # (str) 用于过滤知识图谱的关系区间。
+
+# Benchmark .inter file
+benchmark_filename: ~           # (list) 预分割的用户-物品交互文件的后缀列表。

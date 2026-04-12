@@ -1,0 +1,58 @@
+# dataset config
+data_path: "./RecBole/dataset"
+field_separator: "\t" #指定数据集field的分隔符
+seq_separator: "|" #指定数据集中token_seq或者float_seq域里的分隔符
+USER_ID_FIELD: user_id #指定用户id域
+ITEM_ID_FIELD: item_id #指定物品id域
+RATING_FIELD: rating #指定打分rating域
+NEG_PREFIX: neg_ #指定负采样前缀
+LABEL_FIELD: label #指定标签域
+# benchmark_filename: ['part1', 'part2', 'part3'] #指定训练集，测试集，验证集
+#因为数据集没有标签，所以设置一个阈值，认为rating高于该值的是正例，反之是负例
+threshold:
+    rating: 3
+#指定从什么文件里读什么列
+# load_col:
+#     inter: [user_id, item_id, rating]
+
+load_col:
+    inter: [user_id, item_id, rating]
+    user: [user_id, Child_Age, Child_Gender, Consumption_Tier, Price_Sensitivity, Material_Preference, Functional_Focus, Space_Adaptation, Parenting_Expertise]
+    item: [item_id, Age_Range, Gender_Suitability, Material_Type, Brand_Tier, Size_Capacity, Usage_Scenario]
+
+double_tower: True
+
+# training settings
+epochs: 500 #训练的最大轮数
+train_batch_size: 256 #训练的batch_size
+learner: adam #使用的pytorch内置优化器
+learning_rate: 0.0001 #学习率
+training_neg_sample_num: 0 #负采样数目
+eval_step: 1 #每次训练后做evalaution的次数
+stopping_step: 10 #控制训练收敛的步骤数，在该步骤数内若选取的评测标准没有什么变化，就可以提前停止了
+
+
+# evalution settings
+metrics: ['AUC', 'LogLoss'] #评测标准
+valid_metric: AUC #选取哪个评测标准作为作为提前停止训练的标准
+eval_batch_size: 4096 #评测的batch_size
+
+eval_args:                      # (dict) 评估时的参数配置，包含4个键：group_by、order、split、mode。
+  split: {'RS':[0.8,0.1,0.1]}   # (dict) 数据集划分策略，可选['RS', 'LS']。
+  group_by: none                # (str) 数据分组策略，可选['user', 'none']。
+  order: RO                     # (str) 数据排序策略，可选['RO', 'TO']。
+  mode: labeled
+
+# seed: 4096
+gpu_id: '3'
+use_fuse: True
+use_Discriminator: True
+lambda_div: 0.3
+temp: 0.06
+loss_weight:
+  original: 1
+  contrastive: 1
+  G: 1
+  D: 1
+warmup: True
+data_type: "auged"
